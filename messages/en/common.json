@@ -5,7 +5,8 @@
     "cancel": "Cancel",
     "save": "Save",
     "delete": "Delete",
-    "close": "Close"
+    "close": "Close",
+    "retry": "Retry"
   },
   "Slider": {
     "empty": "No items",
@@ -45,5 +46,9 @@
     "contactData": "Contact info",
     "findMore": "Find out more",
     "allRightsReserved": "All rights reserved."
+  },
+  "Errors": {
+    "default": "Something went wrong.",
+    "notFound": "Page not found."
   }
 }

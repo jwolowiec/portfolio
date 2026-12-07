@@ -5,7 +5,8 @@
     "cancel": "Anuluj",
     "save": "Zapisz",
     "delete": "Usuń",
-    "close": "Zamknij"
+    "close": "Zamknij",
+    "retry": "Spróbuj ponownie"
   },
   "Slider": {
     "empty": "Brak",
@@ -45,5 +46,9 @@
     "contactData": "Dane kontaktowe",
     "findMore": "Dowiedz się więcej",
     "allRightsReserved": "Wszelkie prawa zastrzeżone."
+  },
+  "Errors": {
+    "default": "Wystąpił nieoczekiwany problem.",
+    "notFound": "Nie znaleziono strony."
   }
 }

@@ -6,7 +6,8 @@
     "save": "Save",
     "delete": "Delete",
     "close": "Close",
-    "retry": "Retry"
+    "retry": "Retry",
+    "loadAgain": "Reload"
   },
   "Slider": {
     "empty": "No items",
@@ -49,6 +50,10 @@
   },
   "Errors": {
     "default": "Something went wrong.",
-    "notFound": "Page not found."
+    "notFound": "Page not found.",
+    "projects": {
+      "list": "Unable to load projects.",
+      "item": "Unable to load the project."
+    }
   }
 }

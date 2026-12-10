@@ -13,6 +13,7 @@ import Spinner from "@/components/ui/Spinner";
 import {AnimatePresence, motion} from "framer-motion";
 import TurnstileWidget from "@/components/ui/TurnstileWidget";
 import {TurnstileInstance} from "@marsidev/react-turnstile";
+import {ActionResponse} from "@/types/actions";
 
 interface ContactFormProps {
     onSuccess: () => void;
@@ -44,7 +45,12 @@ export default function ContactForm({onSuccess, onCancel}: ContactFormProps) {
     });
 
     const onSubmit = async (data: ContactFormData) => {
-        const {success, errors, message} = await contactFormAction(data);
+        const {success, errors, message} = await contactFormAction(data).catch(
+            (): ActionResponse<ContactFormData> => ({
+                success: false,
+                message: "error",
+            }),
+        );
 
         if (success) {
             return onSuccess();

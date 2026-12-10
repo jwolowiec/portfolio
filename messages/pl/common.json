@@ -5,7 +5,9 @@
     "cancel": "Anuluj",
     "save": "Zapisz",
     "delete": "Usuń",
-    "close": "Zamknij"
+    "close": "Zamknij",
+    "retry": "Spróbuj ponownie",
+    "loadAgain": "Załaduj ponownie"
   },
   "Slider": {
     "empty": "Brak",
@@ -45,5 +47,13 @@
     "contactData": "Dane kontaktowe",
     "findMore": "Dowiedz się więcej",
     "allRightsReserved": "Wszelkie prawa zastrzeżone."
+  },
+  "Errors": {
+    "default": "Wystąpił nieoczekiwany problem.",
+    "notFound": "Nie znaleziono strony.",
+    "projects": {
+      "list": "Wystąpił problem przy ładowaniu projektów.",
+      "item": "Nie udało się załadować projektu."
+    }
   }
 }

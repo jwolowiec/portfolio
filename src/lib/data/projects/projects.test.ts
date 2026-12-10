@@ -16,13 +16,16 @@ describe('Projects Data Service', () => {
         vi.clearAllMocks();
     });
 
+    const projectId = 'a6c3814f-2af0-42c4-a999-800ed2e08ec3';
+    const missingProjectId = 'baea6a7c-5f45-43b4-9afb-1e1dc2bc9fd7';
+
     const mockProjectFromDb = {
-        id: '1',
+        id: projectId,
         createdAt: new Date(),
         updatedAt: new Date(),
         image: { id: 'img-1', url: 'image.jpg' },
         labels: [
-            { id: 'lbl-1', language: 'en', name: 'Test EN', description: 'Desc EN', slug: 'test-en', projectId: '1' }
+            { id: 'lbl-1', language: 'en', name: 'Test EN', description: 'Desc EN', slug: 'test-en', projectId }
         ]
     };
 
@@ -57,13 +60,20 @@ describe('Projects Data Service', () => {
     });
 
     describe('getLocalizedProjectById', () => {
+        it('should return null without querying the database if the ID is not a UUID', async () => {
+            const result = await getLocalizedProjectById('en', 'invalid-id');
+
+            expect(result).toBeNull();
+            expect(prisma.project.findUnique).not.toHaveBeenCalled();
+        });
+
         it('should return a single project with an extracted label object', async () => {
             vi.mocked(prisma.project.findUnique).mockResolvedValue(mockProjectFromDb as never);
 
-            const result = await getLocalizedProjectById('en', '1');
+            const result = await getLocalizedProjectById('en', projectId);
 
             expect(prisma.project.findUnique).toHaveBeenCalledWith({
-                where: { id: '1' },
+                where: { id: projectId },
                 include: { image: true, labels: { where: { language: 'en' } } }
             });
 
@@ -75,10 +85,10 @@ describe('Projects Data Service', () => {
         it('should return null if the project does not exist', async () => {
             vi.mocked(prisma.project.findUnique).mockResolvedValue(null);
 
-            const result = await getLocalizedProjectById('en', '999');
+            const result = await getLocalizedProjectById('en', missingProjectId);
 
             expect(prisma.project.findUnique).toHaveBeenCalledWith({
-                where: { id: '999' },
+                where: { id: missingProjectId },
                 include: { image: true, labels: { where: { language: 'en' } } }
             });
             expect(result).toBeNull();
@@ -88,10 +98,10 @@ describe('Projects Data Service', () => {
             const projectWithoutLabels = { ...mockProjectFromDb, labels: [] };
             vi.mocked(prisma.project.findUnique).mockResolvedValue(projectWithoutLabels as never);
 
-            const result = await getLocalizedProjectById('pl', '1');
+            const result = await getLocalizedProjectById('pl', projectId);
 
             expect(prisma.project.findUnique).toHaveBeenCalledWith({
-                where: { id: '1' },
+                where: { id: projectId },
                 include: { image: true, labels: { where: { language: 'pl' } } }
             });
             expect(result).toBeNull();

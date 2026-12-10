@@ -1,4 +1,5 @@
 import prisma from "@/lib/prisma/prisma";
+import {z} from "zod";
 
 export async function getLocalizedProjects(locale: string) {
     const projects = await prisma.project.findMany({
@@ -25,6 +26,10 @@ export async function getLocalizedProjects(locale: string) {
 }
 
 export async function getLocalizedProjectById(locale: string, id: string) {
+    if (!z.uuid().safeParse(id).success) {
+        return null;
+    }
+
     const project = await prisma.project.findUnique({
         where: { id },
         include: {

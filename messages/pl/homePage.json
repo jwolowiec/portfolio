@@ -1,6 +1,7 @@
 {
   "ProjectSection": {
     "header": "Projekty",
+    "loading": "Ładowanie projektów…",
     "empty": "Brak projektów",
     "ProjectCard": {
       "screenShot": "Zrzut ekranu",

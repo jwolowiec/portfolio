@@ -1,5 +1,5 @@
 import {getTranslations, setRequestLocale} from "next-intl/server";
-import ProjectContainer from "./_components/ProjectContainer";
+import ProjectContainer from "../_components/ProjectContainer";
 import {getLocalizedProjects} from "@/lib/data/projects/projects";
 import Container from "@/components/ui/Container";
 

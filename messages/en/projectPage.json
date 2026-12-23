@@ -1,5 +1,7 @@
 {
   "pageTitle": "My projects",
+  "loadingList": "Loading projects…",
+  "loadingDetails": "Loading project details…",
   "empty": "No projects",
   "visit": "Visit",
   "moreInfo": "Find out more",

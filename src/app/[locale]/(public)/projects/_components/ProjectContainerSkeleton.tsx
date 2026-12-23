@@ -8,7 +8,7 @@ export default function ProjectContainerSkeleton({isReversed}: { isReversed: boo
     const characteristics = [...Array(2).keys()];
 
     return (
-        <div className="row-span-2 col-span-full grid grid-cols-2 md:grid-cols-6 lg:grid-cols-8 gap-5">
+        <div inert className="row-span-2 col-span-full grid grid-cols-2 md:grid-cols-6 lg:grid-cols-8 gap-5">
             <BentoContainer
                 className={`row-span-2 col-span-full md:col-span-2 lg:col-span-3 ${isReversed ? 'md:order-last' : ''} animate-pulse`}
             >

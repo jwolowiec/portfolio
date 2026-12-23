@@ -2,14 +2,12 @@ import FloatingReturnButton from "./_components/FloatingReturnButton";
 import ImageSectionSkeleton from "./_components/ImageSectionSkeleton";
 import MainSectionSkeleton from "./_components/MainSectionSkeleton";
 import SideSectionSkeleton from "./_components/SideSectionSkeleton";
-import {useTranslations} from "next-intl";
+import ProjectLoadingStatus from "../_components/ProjectLoadingStatus";
 
 export default function Loading() {
-    const t = useTranslations("projectPage");
-
     return (
         <>
-            <p role="status" className="sr-only">{t("loadingDetails")}</p>
+            <ProjectLoadingStatus message="loadingDetails"/>
             <FloatingReturnButton href={"/projects"}/>
             <ImageSectionSkeleton />
             <MainSectionSkeleton />

@@ -1,13 +1,12 @@
 import ProjectContainerSkeleton from "../_components/ProjectContainerSkeleton";
-import {useTranslations} from "next-intl";
+import ProjectLoadingStatus from "../_components/ProjectLoadingStatus";
 
 export default function Loading() {
-    const t = useTranslations("projectPage");
     const keys = [...Array(3).keys()];
 
     return (
         <>
-            <p role="status" className="sr-only">{t("loadingList")}</p>
+            <ProjectLoadingStatus message="loadingList"/>
             {keys.map((item, index) => (
                 <ProjectContainerSkeleton isReversed={index % 2 === 1} key={index} />
             ))}

@@ -1,3 +1,5 @@
+"use client";
+
 import Container from "@/components/ui/Container";
 import {Link} from "@/i18n/navigation";
 import {FaArrowLeft} from "react-icons/fa6";

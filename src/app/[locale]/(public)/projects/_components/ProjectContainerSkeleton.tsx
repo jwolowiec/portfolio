@@ -4,7 +4,7 @@ import {FaChevronRight} from "react-icons/fa6";
 import Button from "@/components/ui/button/Button";
 
 export default function ProjectContainerSkeleton({isReversed}: { isReversed: boolean }) {
-    const projects = [...Array(5).keys()];
+    const technologies = ["w-10", "w-16", "w-8", "w-12", "w-6"];
     const characteristics = [...Array(2).keys()];
 
     return (
@@ -20,13 +20,11 @@ export default function ProjectContainerSkeleton({isReversed}: { isReversed: boo
                 <div
                     className="flex flex-row flex-wrap gap-2"
                 >
-                    {projects.map((item, index) => {
-                        return (
-                            <Pill key={index} color="neutral">
-                                <span className="h-5 w-12"></span>
-                            </Pill>
-                        );
-                    })}
+                    {technologies.map((width, index) => (
+                        <Pill key={index} color="neutral">
+                            <span className={`h-5 ${width}`}/>
+                        </Pill>
+                    ))}
                 </div>
                 <hr className="border-neutral-800 group-hover:border-green-500/30 transition-all duration-300"/>
                 <div

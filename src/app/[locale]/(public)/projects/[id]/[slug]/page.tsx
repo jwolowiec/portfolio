@@ -1,12 +1,11 @@
 import {getTranslations, setRequestLocale} from "next-intl/server";
-import {Link, redirect} from "@/i18n/navigation";
+import {redirect} from "@/i18n/navigation";
 import {getLocalizedProjectById, getLocalizedProjects} from "@/lib/data/projects/projects";
 import {notFound} from "next/navigation";
 import ImageSection from "./_components/ImageSection";
-import {FaArrowLeft} from "react-icons/fa6";
-import Container from "@/components/ui/Container";
 import MainSection from "./_components/MainSection";
 import SideSection from "./_components/SideSection";
+import FloatingReturnButton from "./../_components/FloatingReturnButton";
 
 interface PageProps {
     locale: string;
@@ -44,19 +43,7 @@ export default async function Page({params}: { params: Promise<PageProps> }) {
 
     return (
         <>
-            <div className="fixed z-40 flex flex-row justify-center p-2 lg:p-0.5">
-                <Container>
-                    <Link
-                        href="/projects"
-                        className=" flex flex-row gap-3 items-center
-                        bg-neutral-900/80 backdrop-blur-md border border-neutral-500/30 rounded-xl py-2 px-4
-                        text-green-400 cursor-pointer hover:scale-105 transition-all duration-400"
-                    >
-                        <FaArrowLeft/>
-                        {t("back")}
-                    </Link>
-                </Container>
-            </div>
+            <FloatingReturnButton href={"/projects"}/>
 
             <ImageSection
                 src={project.image.path}
